@@ -1,13 +1,15 @@
 {
   "name": "replai",
   "displayName": "ReplAI",
-  "version": "1.0.1",
-  "description": "Управление магазином с AI-агентом: диалоги, заявки, заказы, товары, база знаний и аналитика. Навыки: запуск агента, настройка поведения, база знаний, разбор диалогов, продажи, каталог, отчёт.",
+  "version": "1.0.2",
+  "description": "Run your store's AI agent from a conversation: customers waiting for a reply, leads, orders, products, the knowledge base, the agent's instructions and reports.",
   "author": {
     "name": "ReplAI",
     "url": "https://replai.kg"
   },
-  "homepage": "https://replai.kg/docs/work/assistants/",
+  "homepage": "https://replai.kg/en/docs/work/assistants/",
+  "repository": "https://github.com/replai-saas/replai-plugins",
+  "license": "MIT",
   "keywords": [
     "replai",
     "ai agent",
@@ -19,5 +21,5 @@
     "чат-бот",
     "mcp"
   ],
-  "privacyPolicyUrl": "https://replai.kg/legal/privacy/"
+  "privacyPolicyUrl": "https://replai.kg/en/legal/privacy/"
 }
