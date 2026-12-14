@@ -2,7 +2,7 @@
   "mcpServers": {
     "replai": {
       "type": "http",
-      "url": "https://api.replai.kg/mcp"
+      "url": "https://mcp.replai.kg/mcp"
     }
   }
 }

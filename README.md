@@ -3,7 +3,7 @@
 Кабинет [ReplAI](https://replai.kg) в разговоре с ассистентом: кто ждёт ответа, новые заявки и
 заказы, товары и цены, база знаний, настройки AI-агента и отчёт за период.
 
-Внутри — адрес сервера `https://api.replai.kg/mcp` (47 инструментов) и семь навыков, которые
+Внутри — адрес сервера `https://mcp.replai.kg/mcp` (47 инструментов) и семь навыков, которые
 подсказывают ассистенту порядок действий.
 
 | Навык | Когда нужен |
@@ -34,7 +34,7 @@ codex plugin marketplace add replai-saas/replai-plugins
 codex plugin add replai@replai
 ```
 
-**Claude и ChatGPT на сайте** подключаются без плагина, по адресу `https://api.replai.kg/mcp`.
+**Claude и ChatGPT на сайте** подключаются без плагина, по адресу `https://mcp.replai.kg/mcp`.
 Шаги — в кабинете, раздел «Claude и ChatGPT», и в [документации](https://replai.kg/docs/work/assistants/).
 
 ## Доступ
