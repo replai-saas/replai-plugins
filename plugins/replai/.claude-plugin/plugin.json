@@ -1,0 +1,23 @@
+{
+  "name": "replai",
+  "displayName": "ReplAI",
+  "version": "1.0.0",
+  "description": "Управление магазином с AI-агентом: диалоги, заявки, заказы, товары, база знаний и аналитика. Навыки: запуск агента, настройка поведения, база знаний, разбор диалогов, продажи, каталог, отчёт.",
+  "author": {
+    "name": "ReplAI",
+    "url": "https://replai.kg"
+  },
+  "homepage": "https://replai.kg/docs/work/assistants/",
+  "keywords": [
+    "replai",
+    "ai agent",
+    "customer support",
+    "orders",
+    "leads",
+    "catalog",
+    "магазин",
+    "чат-бот",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://replai.kg/legal/privacy/"
+}

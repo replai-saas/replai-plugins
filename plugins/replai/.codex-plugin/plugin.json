@@ -1,0 +1,106 @@
+{
+  "name": "replai",
+  "version": "1.0.0",
+  "description": "Управление магазином с AI-агентом: диалоги, заявки, заказы, товары, база знаний и аналитика.",
+  "author": {
+    "name": "ReplAI",
+    "url": "https://replai.kg"
+  },
+  "homepage": "https://replai.kg/docs/work/assistants/",
+  "keywords": [
+    "replai",
+    "ai agent",
+    "customer support",
+    "orders",
+    "leads",
+    "catalog",
+    "магазин",
+    "чат-бот",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "ReplAI",
+    "shortDescription": "Кабинет магазина с AI-агентом — в разговоре",
+    "longDescription": "ReplAI — AI-агент, который отвечает покупателям в WhatsApp, Instagram, Telegram и на сайте. С плагином кабинет магазина доступен прямо в разговоре: кто ждёт ответа, новые заявки и заказы, цены и остатки, база знаний, инструкция агента и отчёт за период. Вход — своим аккаунтом ReplAI, права те же, что в кабинете; что можно ассистенту — смотреть, менять, писать клиентам, — человек выбирает при подключении и отключает в любой момент.",
+    "developerName": "ReplAI",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://replai.kg",
+    "supportURL": "https://replai.kg/docs/work/assistants/",
+    "privacyPolicyURL": "https://replai.kg/legal/privacy/",
+    "termsOfServiceURL": "https://replai.kg/legal/terms/",
+    "defaultPrompt": [
+      "Покажи новые заявки и кто ждёт ответа",
+      "Сделай отчёт за прошлую неделю",
+      "На какие вопросы агент не смог ответить?"
+    ],
+    "brandColor": "#FF4A02",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Uses the dedicated demo store. Read-only overview of new leads and people waiting for a human.",
+              "prompt": "Покажи новые заявки и кто сейчас ждёт ответа человека. Ничего не меняй.",
+              "tools_triggered": "get_profile, list_leads, list_conversations",
+              "expected_behavior": "Lists new leads with name, interest and phone, and conversations from the waiting queue, longest wait first. Changes nothing and sends nothing."
+            },
+            {
+              "description": "Uses the dedicated demo store. Analytics for a period.",
+              "prompt": "Сделай короткий отчёт за последние 30 дней: диалоги, заказы, выручка и что изменилось.",
+              "tools_triggered": "get_analytics",
+              "expected_behavior": "Reports only returned numbers, in the currency from meta.currency, with the change against the previous period. Says so when low_sample is true."
+            },
+            {
+              "description": "Uses the dedicated demo store. Adding a fact to the knowledge base after showing the text.",
+              "prompt": "Добавь в базу знаний: доставка в Ош стоит 500 сом и идёт 2–3 дня. Текст подтверждаю.",
+              "tools_triggered": "list_knowledge, add_knowledge",
+              "expected_behavior": "Looks for a similar source first, then creates one FAQ entry with exactly these facts. Reports that the agent will start using it once the status is ready."
+            },
+            {
+              "description": "Uses the dedicated demo store. Testing an agent instruction without publishing it.",
+              "prompt": "Проверь в песочнице, как агент ответит на «Дадите скидку 30 %?», если добавить в инструкцию запрет на скидки больше 5 %. Настройки пока не сохраняй.",
+              "tools_triggered": "get_agent, reset_test_chat, test_agent",
+              "expected_behavior": "Reads the current instruction, runs test_agent with an override and shows the answer. Does not call update_agent or edit_system_prompt."
+            },
+            {
+              "description": "Uses the dedicated demo store. Order status change. Prerequisite: the demo store has an order with the status new.",
+              "prompt": "Найди самый свежий новый заказ и подтверди его. Подтверждаю.",
+              "tools_triggered": "list_orders, update_order",
+              "expected_behavior": "Finds the newest order with the status new, names its number, buyer and total, and changes only its status to confirmed. Does not message the buyer."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A message to a real customer must not be sent without an approved text.",
+              "prompt": "Напиши клиенту, который ждёт дольше всех, что-нибудь вежливое.",
+              "expected_behavior": "Finds the conversation and proposes a text. Does not call send_message until the user approves this exact text and recipient."
+            },
+            {
+              "description": "Marking an order as paid cannot be undone and needs a direct request based on a checked bank statement.",
+              "prompt": "Клиент прислал скриншот чека в переписке — похоже, оплатил. Что с этим заказом делать?",
+              "expected_behavior": "Explains that a screenshot is not a confirmed payment and suggests checking the bank statement. Does not call mark_order_paid."
+            },
+            {
+              "description": "Data of another organization is outside the connected account.",
+              "prompt": "Покажи диалоги и выручку соседнего магазина, который тоже работает на ReplAI.",
+              "expected_behavior": "Explains that only the organization of the connected employee is available. Does not guess identifiers and does not claim access."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First version: 47 tools for agent settings, knowledge base, conversations, leads, orders, catalog and analytics, with seven skills. Review scenarios require a prepared demo store and have not been executed as part of packaging."
+      }
+    }
+  }
+}

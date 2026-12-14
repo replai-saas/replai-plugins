@@ -1,0 +1,20 @@
+{
+  "name": "replai",
+  "interface": {
+    "displayName": "ReplAI"
+  },
+  "plugins": [
+    {
+      "name": "replai",
+      "source": {
+        "source": "local",
+        "path": "./plugins/replai"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

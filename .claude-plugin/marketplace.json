@@ -1,0 +1,19 @@
+{
+  "name": "replai",
+  "owner": {
+    "name": "ReplAI",
+    "url": "https://replai.kg"
+  },
+  "metadata": {
+    "description": "Плагин ReplAI для Claude: кабинет магазина в разговоре."
+  },
+  "plugins": [
+    {
+      "name": "replai",
+      "source": "./plugins/replai",
+      "description": "Управление магазином с AI-агентом: диалоги, заявки, заказы, товары, база знаний и аналитика. Вход своим аккаунтом ReplAI.",
+      "version": "1.0.0",
+      "category": "productivity"
+    }
+  ]
+}
