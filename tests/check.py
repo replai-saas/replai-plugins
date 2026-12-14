@@ -26,6 +26,25 @@ if len({claude['version'], codex['version'], listed['version']}) != 1:
 if not (PLUGIN / codex['interface']['logo']).is_file():
     problems.append('нет логотипа')
 
+# Требования каталогов: без этого порталы не примут заявку.
+card, openai = codex['interface'], codex['extensions']['com.openai']
+russian = openai['publication']['translations']['ru-RU']
+for what, text, limit in [
+    ('displayName', card['displayName'], 30), ('shortDescription', card['shortDescription'], 30),
+    ('longDescription', card['longDescription'], 4000), ('subtitle ru-RU', russian['subtitle'], 30),
+    ('description ru-RU', russian['description'], 4000), *(('defaultPrompt', p, 128) for p in card['defaultPrompt']),
+    *(('capabilities', c, 120) for c in card['capabilities']),
+]:
+    if len(text) > limit:
+        problems.append(f'{what}: {len(text)} символов из {limit}')
+cases = openai['review']['test_cases']
+if (len(cases['positive']), len(cases['negative'])) != (5, 3):
+    problems.append('тест-кейсов должно быть 5 положительных и 3 отрицательных')
+if len(re.sub(r'```.*?```', '', (PLUGIN / 'README.md').read_text(), flags=re.S).split()) < 40:
+    problems.append('README плагина короче 40 слов')
+if not (PLUGIN / 'LICENSE').is_file() or not claude.get('license') == codex.get('license'):
+    problems.append('лицензия: нет файла LICENSE или манифесты расходятся')
+
 tools = set()
 for source in (MCP / 'internal/transport/mcp').glob('*.go'):
     tools |= set(re.findall(r'\bname: "([a-z_]+)"', source.read_text()))
@@ -46,7 +65,7 @@ for skill in sorted(PLUGIN.glob('skills/*/SKILL.md')):
         if not (PLUGIN / 'skills' / target).is_dir():
             problems.append(f'{name}: нет навыка {target}')
 
-for case in codex['extensions']['com.openai']['review']['test_cases']['positive']:
+for case in cases['positive']:
     for used in case['tools_triggered'].split(', '):
         if tools and used not in tools:
             problems.append(f'тест-кейс: нет инструмента {used}')
