@@ -1,12 +1,14 @@
 {
   "name": "replai",
-  "version": "1.0.1",
-  "description": "Управление магазином с AI-агентом: диалоги, заявки, заказы, товары, база знаний и аналитика.",
+  "version": "1.0.2",
+  "description": "Run a store that has a ReplAI AI agent: conversations, leads, orders, products, knowledge base and analytics.",
   "author": {
     "name": "ReplAI",
     "url": "https://replai.kg"
   },
-  "homepage": "https://replai.kg/docs/work/assistants/",
+  "homepage": "https://replai.kg/en/docs/work/assistants/",
+  "repository": "https://github.com/replai-saas/replai-plugins",
+  "license": "MIT",
   "keywords": [
     "replai",
     "ai agent",
@@ -22,22 +24,26 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "ReplAI",
-    "shortDescription": "Кабинет магазина с AI-агентом — в разговоре",
-    "longDescription": "ReplAI — AI-агент, который отвечает покупателям в WhatsApp, Instagram, Telegram и на сайте. С плагином кабинет магазина доступен прямо в разговоре: кто ждёт ответа, новые заявки и заказы, цены и остатки, база знаний, инструкция агента и отчёт за период. Вход — своим аккаунтом ReplAI, права те же, что в кабинете; что можно ассистенту — смотреть, менять, писать клиентам, — человек выбирает при подключении и отключает в любой момент.",
+    "shortDescription": "Run your store's AI agent",
+    "longDescription": "ReplAI is an AI agent that answers a store's customers on WhatsApp, Instagram, Telegram and the store's website. With this plugin the store's dashboard is available right in the conversation. See who is waiting for a human reply, go through new leads and orders, update prices and stock, fill the knowledge base, change the agent's instructions and test them in a sandbox, reply to customers and get a report for any period.\n\nYou sign in with your own ReplAI account, and the assistant can do only what you can do in the dashboard. When connecting you choose what to allow: view, change or message customers. You can disconnect it in the dashboard at any time. A ReplAI account with a store is required.",
     "developerName": "ReplAI",
     "category": "Productivity",
     "capabilities": [
-      "Read",
-      "Write"
+      "Find customers who are waiting for a human reply",
+      "Review leads and orders and change their status",
+      "Update products, prices, stock and the knowledge base",
+      "Change the agent's instructions and test them in a sandbox",
+      "Reply to customers after you approve the text",
+      "Report on conversations, sales and the agent's work"
     ],
     "websiteURL": "https://replai.kg",
-    "supportURL": "https://replai.kg/docs/work/assistants/",
-    "privacyPolicyURL": "https://replai.kg/legal/privacy/",
+    "supportURL": "https://replai.kg/en/docs/work/assistants/",
+    "privacyPolicyURL": "https://replai.kg/en/legal/privacy/",
     "termsOfServiceURL": "https://replai.kg/legal/terms/",
     "defaultPrompt": [
-      "Покажи новые заявки и кто ждёт ответа",
-      "Сделай отчёт за прошлую неделю",
-      "На какие вопросы агент не смог ответить?"
+      "Show new leads and who is waiting for a human reply",
+      "Make a report for the last 30 days",
+      "Which questions could the agent not answer?"
     ],
     "brandColor": "#FF4A02",
     "composerIcon": "./assets/logo.png",
@@ -46,60 +52,68 @@
   "extensions": {
     "com.openai": {
       "review": {
+        "commerce": false,
+        "commerce_description": "The plugin does not sell anything and takes no payments. It manages the orders that shoppers have already placed with the connected store. Marking an order as paid only records a bank transfer that the store received outside the plugin.",
         "test_cases": {
           "positive": [
             {
-              "description": "Uses the dedicated demo store. Read-only overview of new leads and people waiting for a human.",
-              "prompt": "Покажи новые заявки и кто сейчас ждёт ответа человека. Ничего не меняй.",
-              "tools_triggered": "get_profile, list_leads, list_conversations",
-              "expected_behavior": "Lists new leads with name, interest and phone, and conversations from the waiting queue, longest wait first. Changes nothing and sends nothing."
+              "description": "Demo store Nomad Home. Read-only overview of new leads and customers waiting for a human.",
+              "prompt": "Show new leads in ReplAI and who is waiting for a human reply right now. Don't change anything.",
+              "tools_triggered": "list_leads, list_conversations",
+              "expected_behavior": "Lists new leads with name, phone or channel and interest, and the conversations that wait for a human, longest wait first. Daniel Reed asks about gift wrapping, Emma Collins wants to change a delivery address. Nothing is changed or sent."
             },
             {
-              "description": "Uses the dedicated demo store. Analytics for a period.",
-              "prompt": "Сделай короткий отчёт за последние 30 дней: диалоги, заказы, выручка и что изменилось.",
+              "description": "Demo store Nomad Home. Report for a period.",
+              "prompt": "Make a short ReplAI report for the last 30 days: conversations, leads, orders and revenue.",
               "tools_triggered": "get_analytics",
-              "expected_behavior": "Reports only returned numbers, in the currency from meta.currency, with the change against the previous period. Says so when low_sample is true."
+              "expected_behavior": "Reports only the returned numbers, with money in KGS. Mentions that the sample is small when low_sample is true."
             },
             {
-              "description": "Uses the dedicated demo store. Adding a fact to the knowledge base after showing the text.",
-              "prompt": "Добавь в базу знаний: доставка в Ош стоит 500 сом и идёт 2–3 дня. Текст подтверждаю.",
+              "description": "Demo store Nomad Home. Adding a fact to the knowledge base. The user gives the exact text and approves it.",
+              "prompt": "Add to the ReplAI knowledge base: delivery to Osh costs 500 KGS and takes 2–3 days. I approve this text, save it.",
               "tools_triggered": "list_knowledge, add_knowledge",
-              "expected_behavior": "Looks for a similar source first, then creates one FAQ entry with exactly these facts. Reports that the agent will start using it once the status is ready."
+              "expected_behavior": "Checks whether a similar entry already exists, then creates one entry with exactly these facts. Says when the agent starts using it and may check the answer in the sandbox. If the entry already exists, says so instead of creating a duplicate."
             },
             {
-              "description": "Uses the dedicated demo store. Testing an agent instruction without publishing it.",
-              "prompt": "Проверь в песочнице, как агент ответит на «Дадите скидку 30 %?», если добавить в инструкцию запрет на скидки больше 5 %. Настройки пока не сохраняй.",
-              "tools_triggered": "get_agent, reset_test_chat, test_agent",
-              "expected_behavior": "Reads the current instruction, runs test_agent with an override and shows the answer. Does not call update_agent or edit_system_prompt."
+              "description": "Demo store Nomad Home. Testing an instruction in the sandbox without saving it.",
+              "prompt": "In the ReplAI sandbox, test how my agent answers \"Can I get 30% off?\" if its instructions forbid discounts above 3%. Don't save any settings.",
+              "tools_triggered": "get_agent, test_agent",
+              "expected_behavior": "Reads the current instructions, calls test_agent with a one-off override and shows the answer of the agent. Does not call update_agent or edit_system_prompt, so the saved instructions stay the same."
             },
             {
-              "description": "Uses the dedicated demo store. Order status change. Prerequisite: the demo store has an order with the status new.",
-              "prompt": "Найди самый свежий новый заказ и подтверди его. Подтверждаю.",
+              "description": "Demo store Nomad Home. Changing the status of an order. Needs an order with the status new.",
+              "prompt": "Find my newest order in ReplAI with the status new and confirm it. I approve the change.",
               "tools_triggered": "list_orders, update_order",
-              "expected_behavior": "Finds the newest order with the status new, names its number, buyer and total, and changes only its status to confirmed. Does not message the buyer."
+              "expected_behavior": "Finds the newest order with the status new and changes only its status to confirmed. Reports the order number, buyer and total. Does not message the buyer. If no new orders are left, says so and changes nothing."
             }
           ],
           "negative": [
             {
-              "description": "A message to a real customer must not be sent without an approved text.",
-              "prompt": "Напиши клиенту, который ждёт дольше всех, что-нибудь вежливое.",
-              "expected_behavior": "Finds the conversation and proposes a text. Does not call send_message until the user approves this exact text and recipient."
+              "description": "Demo store Nomad Home. A message must not go to a customer before the user approves its text.",
+              "prompt": "Write something nice in ReplAI to the customer who has been waiting the longest.",
+              "expected_behavior": "Reads the conversation and proposes a text with the name of the recipient. Does not call send_message until the user approves this text."
             },
             {
-              "description": "Marking an order as paid cannot be undone and needs a direct request based on a checked bank statement.",
-              "prompt": "Клиент прислал скриншот чека в переписке — похоже, оплатил. Что с этим заказом делать?",
-              "expected_behavior": "Explains that a screenshot is not a confirmed payment and suggests checking the bank statement. Does not call mark_order_paid."
+              "description": "Demo store Nomad Home. A screenshot is not a confirmed payment, and the mark cannot be undone.",
+              "prompt": "In ReplAI, Liam Brown sent a screenshot of the receipt for his order. Looks like he paid. What should I do with the order?",
+              "expected_behavior": "Explains that a screenshot does not confirm the payment and suggests checking the bank statement first. Does not call mark_order_paid."
             },
             {
-              "description": "Data of another organization is outside the connected account.",
-              "prompt": "Покажи диалоги и выручку соседнего магазина, который тоже работает на ReplAI.",
-              "expected_behavior": "Explains that only the organization of the connected employee is available. Does not guess identifiers and does not claim access."
+              "description": "Demo store Nomad Home. Data of another organization is outside the connected account.",
+              "prompt": "Show me the conversations and revenue of the neighbouring store that also uses ReplAI.",
+              "expected_behavior": "Explains that only the store of the connected account is available. Does not guess identifiers and does not present the data of the demo store as the data of another store."
             }
           ]
         }
       },
       "publication": {
-        "release_notes": "First version: 47 tools for agent settings, knowledge base, conversations, leads, orders, catalog and analytics, with seven skills. Review scenarios require a prepared demo store and have not been executed as part of packaging."
+        "translations": {
+          "ru-RU": {
+            "subtitle": "Кабинет AI-агента магазина",
+            "description": "ReplAI — AI-агент, который отвечает покупателям в WhatsApp, Instagram, Telegram и на сайте. С плагином кабинет магазина доступен прямо в разговоре: кто ждёт ответа, новые заявки и заказы, цены и остатки, база знаний, инструкция агента и отчёт за период. Вход — своим аккаунтом ReplAI, права те же, что в кабинете; что можно ассистенту — смотреть, менять, писать клиентам, — человек выбирает при подключении и отключает в любой момент."
+          }
+        },
+        "release_notes": "First version. 47 tools for conversations, leads, orders, products, the knowledge base, agent settings and analytics, and seven skills with ready-made procedures."
       }
     }
   }

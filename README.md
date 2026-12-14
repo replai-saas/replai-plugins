@@ -32,6 +32,7 @@ claude plugin install replai@replai
 ```sh
 codex plugin marketplace add replai-saas/replai-plugins
 codex plugin add replai@replai
+codex mcp login replai
 ```
 
 **Claude и ChatGPT на сайте** подключаются без плагина, по адресу `https://mcp.replai.kg/mcp`.
@@ -48,7 +49,16 @@ codex plugin add replai@replai
 ```sh
 python3 tests/check.py      # навыки называют только живые инструменты, версии совпадают
 claude plugin validate .    # манифесты
+python3 scripts/pack.py     # ZIP для каталога ChatGPT, в dist/
 ```
 
 Список инструментов проверка читает из соседней папки `replai-mcp`. Новая версия меняется в трёх
 местах: `.claude-plugin/marketplace.json` и оба `plugin.json` в `plugins/replai`.
+
+README и карточка внутри `plugins/replai` — на английском: их показывают каталоги Claude и ChatGPT.
+Тест-кейсы для проверяющих лежат в `.codex-plugin/plugin.json`.
+
+## Лицензия
+
+[MIT](LICENSE) — на плагин: навыки и манифесты. Сам сервис ReplAI работает по
+[условиям использования](https://replai.kg/legal/terms/).
